@@ -17,5 +17,5 @@
 * [What does it do?](https://github.com/SourceCodeCodex/XCore/wiki/Why)
 
 **Tutorials**
-* [Tutorial 1](https://github.com/SourceCodeCodex/XCore/wiki/Tutorial-1-:-Basic-Usage) - learn the basic usage of XCore
+* [Tutorial 1](https://github.com/SourceCodeCodex/XCore/wiki/Tutorial-1) - learn the basic usage of XCore
 
