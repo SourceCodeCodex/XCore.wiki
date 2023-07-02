@@ -1,3 +1,4 @@
+
 ### Turorial 1
 
 **Step 0 - Introduction**
@@ -16,44 +17,44 @@ Clone the repository and install XCore in Eclipse. The installation is very easy
 
 Create an Eclipse Plugin project named _TutorialOne_. Open the META-INF/MANIFEST.MF file, and go into the Dependences tab. Next, add as imported package the ro.lrg.xcore.metametamodel package.
 
-[[figures/2.1.png | Set An Imported Package]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/2_1.png | Set An Imported Package]]
 
 After that, make sure to disable the automatic project building (uncheck the Project/Build Automatically menu item). This is required because XCore does not permit incremental building of a project (you will see later why).
 
-[[figures/2.2.png | Disable Automatic Building]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/2_2.png | Disable Automatic Building]]
 
 Next, make sure that XCore annotation processor is enabled for _TutorialOne_ project (via Project Properties/Java Compiler/Annotation Processing/Factory Path).
 
-[[figures/2.3.png | Enable XCore Annotation Processor]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/2_3.png | Enable XCore Annotation Processor]]
 
 For clarity, please also rename the generated source directory into _metamodel_ (via Project Properties/Java Compiler/Annotation Processing).
 
-[[figures/2.4.png | Rename Generated Folder]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/2_4.png | Rename Generated Folder]]
 
 **Step 3 - Tool specific configurations**
 
 XCore helps building tools but it does not provide any support for source code fact extraction (because it is not its purpose). Since we must compute some metrics for Java code we need a way to be able to analyze/parse Java source code. For this purpose we will use JDT subsystem of Eclipse as a back-end for our tool. In order to be able to access JDT from the tool, we must declare dependencies to it (more precisely to org.eclipse.jdt.core) via MANIFEST.MS/Dependencies. Additionally, our tool will also use the Insider plugin as a front-end (for user interactions). Thus, we must also declare a dependency to it in the same way as in the case of JDT.
 
-[[figures/3.1.png | Other Dependencies]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/3_1.png | Other Dependencies]]
 
 **Step 4 - Implement the first metric**
 
 In project _TutorialOne_ create a package _methods_. In this package create a class named _NoOfArguments_ and annotate it with _@PropertyComputer_ provided by XCore. Using the Eclipse suggestions, add the corresponding import. Next, each property computer must implement the _IPropertyComputer_ interface that requires two type parameters: i) the first one specifies the type of the property (in this case Integer because our metric is an integer number) and ii) the second one specifies the type of the model entity to which this metric is associated. We will declare that this meta-type is _MMethod_. Of course, this type does not exist in your project and Eclipse will emphasize the error. But do not hurry to declare it!
 
-[[figures/4.1.png | Start the metric]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/4_1.png | Start the metric]]
 
 Simply clean the project and rebuild it entirely (you can select the _Start a build immediately_ option from the _Project/Clean_ dialog for faster development). As a result, XCore will **automatically generate the code of the MMethod meta-type**. You will only have to import it in the developed compilation unit and continue the implementation of the metric.
 
-[[figures/4.2.png | Generate the First Entity]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/4_2.png | Generate the First Entity]]
 
 As we already mentioned, XCore does not provide support for code parsing because it is not its purpose. However, it provides support to implement the metric on whatever source code manipulation library you want. In this tutorial, we will use JDT and we will specify that an _MMethod_ wraps an _IMethod_ entity from JDT. Simply go in _Project Properties/XCore_ and specify that as in the figure below. Next, clean and rebuild the entire project.
  
-[[figures/4.3.png | Map to IMethod]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/4_3.png | Map to IMethod]]
 
 Next, we can access programmatically the underlying object of an _MMethod_ via the _getUnderlyingObject_ method.
 Thus, implementing the metric becomes a trivial task (_IMethod_ provides a method to determine the number of arguments of the modeled method). Last, but not least, do not forget to document your metric via a document comment attached to the declared class. Clean and rebuild your project.
 
-[[figures/4.4.png | Implement the First Metric]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/4_4.png | Implement the First Metric]]
 
 **Step 5 - Another property**
 
@@ -61,7 +62,7 @@ A property is a generalization of the idea of metric. In other words, it is like
 
 **Note** - Please preserve the name of the property exactly because, in this particular case, we want to also override the _toString_ method in the _MMethod_ meta-type. Since _toString_ is the Java-way to "convert" an object in an user readable form, it should be clear that a tool front-end (in this case _Insider_) will want to use this method to display information to users. 
 
-[[figures/5.1.png | Implement Another Property]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/5_1.png | Implement Another Property]]
 
 **Step 6 - Your first relation builder**
 
@@ -73,17 +74,17 @@ For this purpose, we can use a _relation builder_. In essence, a group is used t
 
 First, create a package named _classes_ in the _TutorialOne_ project. In this package create a class _MethodGroup_ and annotate it with _@RelationBuilder_ annotation provided by XCore. Each group will have to implement the _IRelationBuilder_ interface that will also require two type arguments: i) the type of the elements in the group i.e., in this case, _MMethod_ and ii) the type representing the elements to which the group is attached to i.e., in this case, _MClass_. After importing the required types you will notice that Eclipse will not be able to find any type having the name _MClass_. It is correct because this is the first time we introduce such a kind of elements in our tool. However, cleaning and rebuilding the project will enable XCore to also generate the code of the _MClass_ meta-type.
 
-[[figures/6.1.png | Create a Relation Builder]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/6_1.png | Create a Relation Builder]]
 
 Next, go in _Project Properties/XCore_ and define the type based on which we will implement the basic features of an _MClass_ object. As in the previous case, our implementation will be based on JDT and, more precisely, on the _IType_ type provided by JDT. After this configuration, clean and rebuild the project (to precisely generate the interface that enables a programmer to access the underlying object of an _MClass_).
 
-[[figures/6.2.png | Associate MClass with MMethod]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/6_2.png | Associate MClass with MMethod]]
 
 Next, we can start implementing the group. We simply get all the _IMethod_ objects from the _IType_ associated to the current _MClass_ and we "transform" them into _MMethod_ objects. To perform this "transformation", XCore automatically generates a singleton abstract factory. It can be accessed via the _Factory.getInstance()_ reference and it provides a _createMetaTypeName_ method for each XCore generated meta-type. Each of these create methods will take as argument a reference to the underlying object of the created entity.
 
 In our concrete case, to get a reference to the _MMethod_ object associated to an _IMethod_ we call the _createMMethod_ method of the factory and we pass to it as argument the reference to the _IMethod_ object. Below we present the code of the _MethodGroup_ group builder. Please also note that the actual result will be a _Group_ object whose implementation is also available in the XCore api.
 
-[[figures/6.3.png | Implement the Relation Builder]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/6_3.png | Implement the Relation Builder]]
 
 **NOTE** - Additional dependencies may be required to be declared by the developed plugin in the Dependencies section of the manifest, depending on your particular implementation. In this case a dependency on "org.eclipse.core.runtime" must be added. 
 
@@ -95,15 +96,15 @@ It is important to mention that in order to implement this metric **we can reuse
 
 Similarly, please note that **the interface of an _MMethod_ provides a method named _noOfArguments_**. As can be seen in the following figure, Eclipse is also able to find that method and, additionally, it also displays to the developer the documentation associated to the implementation of the _NoOfArguments_ property computer :).
 
-[[figures/7.1.png | Implement the Second Metric Reusing Analyses]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/7_1.png | Implement the Second Metric Reusing Analyses]]
 
 The final implementation of the metric is displayed in the following figure.
 
-[[figures/7.2.png | Implement the Second Metric]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/7_2.png | Implement the Second Metric]]
 
 For user interaction reasons, we also implement the _ToString_ property for an _MClass_ object. The corresponding code is presented below. After implementing this property, clean and rebuild the entire project.
 
-[[figures/7.3.png | Implement the ToString Property For Classes]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/7_3.png | Implement the ToString Property For Classes]]
  
 **Step 8 - Interacting with the user via the Insider plug-in**
 
@@ -111,7 +112,7 @@ At this moment the tool is almost ready to be used: it still needs a way to inte
 
 In order to use your tool via _Insider_, add an _org.eclipse.ui.startup_ extension to the _TutorialOne_ plugin. To perform this task, go to _MANIFEST.MF/Extensions_ tab. The _Add_ button helps in the selection of the extension. Next, declare the required class.
  
-[[figures/8.1.png | Declare The StartUp]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/8_1.png | Declare The StartUp]]
 
 The extension is used to automatically register _TutorialOne_ tool in the _Insider_ plugin when Eclipse starts.
 This registration is performed via the _ToolRegistration.getInstance().registerXEntityConverter_ method. 
@@ -121,43 +122,43 @@ is returned by the _convert_ method. Otherwise, the object prepared by the tool 
 
 The code required to register _TutotialOne_ to _Insider_ is presented below. 
 
-[[figures/8.2.png | Tool Registration]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/8_2.png | Tool Registration]]
 
 We mention that actions can be declared for meta-types as in the figure below, to enable the user to perform various activities over these types e.g., open the corresponding entity into the Eclipse editor
 
-[[figures/8.3.png | An Action]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/8_3.png | An Action]]
 
 **Step 9 - Run your tool**
 
 Yes. You can now run the tool. Select the _TutorialOne_ project, right-click and select _Run As/Eclipse Application_ as in the following figure.
 
-[[figures/9.1.png | Run]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/9_1.png | Run]]
 
 A new Eclipse instance will start (probably with an empty workspace). In this "novel" Eclipse, create an _Eval_ project as in the figure below. We added to it a class named _SomeClass_ having one no-arg constructor and another method with one argument.
 
-[[figures/9.2.png | Analyzed System]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/9_2.png | Analyzed System]]
 
 In the _Package Explorer_ view, select the visual element corresponding to the _SomeClass_ class and right-click on it. The displayed pop-up menu must have an entry named _Browse in Insider_ as in the next figure. Click on that menu entry.
 
-[[figures/9.3.png | Browse Menu]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/9_3.png | Browse Menu]]
 
 As an effect, the _Insider_ view must open and its table will contain exactly one row in which the _SomeClass_ entity is displayed (together with the value of its _ToString_ property).
 
-[[figures/9.4.png | Browse]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/9_4.png | Browse]]
 
 Right-click on this row and a pop-up menu will open enabling you to navigate through the properties, groups and actions corresponding to the type of that entity. In particular, you will probably be interested in seeing the values of your _AvgNoOfArgumentsInMethods_ metric / property. Select it as in the next figure.
 
-[[figures/9.5.png | See a Metric Menu]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/9_5.png | See a Metric Menu]]
 
 As a result, the value of the metric should be displayed. Using the pop-up menu you can navigate through the model by selecting groups associated to a particular entity. _Enjoy!_ :)
 
-[[figures/9.6.png | See a Metric]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/9_6.png | See a Metric]]
 
 **Step 10 - Understanding what happens in the background and the advantages**
 
 The actions performed by XCore can be observed in the following figure. During project compilation, XCore captures all the properties, groups, actions and meta-types representing entities involved in the analyses performed by the tool. Next, it generates a meta-model (i.e. types and classes for the modeled entities) and associates the corresponding properties and groups to these meta-types.
 
-[[figures/10.1.png | The MetaModel]]
+[[https://github.com/SourceCodeCodex/XCore/blob/1.2/Docs/Tutorial/One/10_1.png | The MetaModel]]
 
 Now, you can start seeing at least some of the advantages:
 
